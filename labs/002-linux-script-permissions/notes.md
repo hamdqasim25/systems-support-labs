@@ -63,6 +63,15 @@ $ bash scripts/report-errors.sh
 
 My account owned the script and could read it. The owner permissions were `rw-`, so the execute bit was missing. Passing the script to Bash produced the expected report.
 
-## Next check
+## Verified direct run
 
-Add execute permission for the owner, then repeat the direct launch as `hamdi` and compare its output with the baseline.
+```console
+$ chmod u+x scripts/report-errors.sh
+$ ls -l scripts/report-errors.sh
+-rwxr--r-- 1 hamdi hamdi 57 Dec  3 22:07 scripts/report-errors.sh
+$ ./scripts/report-errors.sh
+2:ERROR Ticket export failed
+4:ERROR Report file missing
+```
+
+The file mode changed from 644 to 744. I repeated the original direct launch as `hamdi` and the output matched the baseline exactly.

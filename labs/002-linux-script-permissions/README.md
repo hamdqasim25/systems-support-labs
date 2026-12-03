@@ -1,6 +1,6 @@
 # 002 · Investigate a Linux script permissions fault
 
-**Status** · In progress
+**Status** · Completed
 
 **Scenario** · A user tries to run a Bash script that reports errors from a sample log. The shell displays `Permission denied`. The user needs to run the report from their usual account.
 
@@ -20,8 +20,8 @@ I checked the sample log directly to establish what the report should return.
 ## Resolution and verification
 
 - **Cause** · The script lacked execute permission. Its owner could read it through Bash, but direct execution failed.
-- **Change** · [Record the command, why you chose it and how to reverse it.]
-- **Retest** · [As the original user, repeat the original command and compare the report with the sample log.]
+- **Change** · I ran `chmod u+x scripts/report-errors.sh` to grant execute permission to the owner only. To reverse this change, use `chmod u-x scripts/report-errors.sh`.
+- **Retest** · As `hamdi`, I ran `./scripts/report-errors.sh` again. It printed the expected errors from lines 2 and 4.
 
 ## Evidence
 
@@ -29,6 +29,8 @@ I checked the sample log directly to establish what the report should return.
 
 [Pre-fix terminal output](notes.md#reproducing-the-fault) records both launch methods and the original permissions.
 
+[Verified direct run](notes.md#verified-direct-run) shows the new mode and the report output.
+
 ## Ticket closure
 
-[Write a short update for the user once you have verified the report works. Record any outstanding issue.]
+Closed. You can now run `./scripts/report-errors.sh` from the lab directory using your usual account. The report lists both errors in the sample log.
