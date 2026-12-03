@@ -49,6 +49,8 @@ I restored the Ethernet adapter’s original IPv4 and IPv6 DNS settings, then cl
 
 [View the PowerShell retest](evidence/04-dns-restored.png) · [View the browser retest](evidence/05-browser-restored.png)
 
+[Browse all seven screenshots and their findings](evidence/README.md)
+
 ## Ticket closure
 
 I restored the VM’s DNS settings and confirmed that the website opened in Edge. During the fault, the VM could still reach an external IP address. The failed step was looking up the website’s name.
