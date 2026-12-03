@@ -7,6 +7,7 @@ Hamdi’s hands-on portfolio of IT support and systems administration exercises.
 | Lab | Skills | Status | Evidence |
 | --- | --- | --- | --- |
 | [001 · Investigate a Windows DNS fault](labs/001-windows-dns/README.md) | Windows, PowerShell, DNS, ticket notes | Completed | [DNS fault and successful TCP check](labs/001-windows-dns/evidence/03-dns-fault.png) |
+| [002 · Investigate a Linux script permissions fault](labs/002-linux-script-permissions/README.md) | Bash, Linux file permissions, ticket notes | In progress | Pending lab run |
 
 ## Next exercises
 
@@ -22,7 +23,7 @@ Hamdi’s hands-on portfolio of IT support and systems administration exercises.
 4. When the verification steps pass, mark the lab **Completed** and link its strongest evidence in the index. For LinkedIn, share the GitHub link directly to the completed lab.
 
 ```powershell
-$lab = "labs/002-windows-account-access"
+$lab = "labs/003-windows-account-access"
 New-Item -ItemType Directory -Path $lab
 Copy-Item templates/lab.md "$lab/README.md"
 ```
