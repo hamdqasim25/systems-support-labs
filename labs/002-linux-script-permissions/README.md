@@ -4,14 +4,15 @@
 
 **Scenario** · A user tries to run a Bash script that reports errors from a sample log. The shell displays `Permission denied`. The user needs to run the report from their usual account.
 
-**Environment** · [Linux distribution, WSL or VM, shell and test account]
+**Environment** · WSL, Bash, local account `hamdi`
 
 ## Investigation
 
-Keep a running [command log](notes.md). Summarise the checks that influenced your diagnosis here.
+I checked the sample log directly to establish what the report should return.
 
 | Check and reason | Actual observation | Next action |
 | --- | --- | --- |
+| Read `samples/support.log` with `grep -n '^ERROR'` as `hamdi`. | Line 2 contained `Ticket export failed` and line 4 contained `Report file missing`. Both entries began with `ERROR`. | Run the reporting script as the same user and compare its output with these two entries. |
 | Repeat the user's command from the same working directory. | | |
 | Check the test user's identity, the script owner and its permissions. | | |
 | Compare the evidence with the permissions needed to run the script. | | |
@@ -24,7 +25,7 @@ Keep a running [command log](notes.md). Summarise the checks that influenced you
 
 ## Evidence
 
-Upload screenshots to the [evidence folder](evidence/) and link each one here with a caption explaining what it proves.
+[Baseline terminal output](notes.md#expected-report-output) shows the two matching entries and their line numbers.
 
 ## Ticket closure
 

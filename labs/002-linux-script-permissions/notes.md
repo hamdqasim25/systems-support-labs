@@ -1,14 +1,46 @@
 # Lab 002 investigation notes
 
-**Session date** · [YYYY-MM-DD]
+## Initial setup
 
-**Starting conditions** · [Test user, working directory, script and sample log]
+I created the lab directories under my WSL home directory and confirmed the working path before creating the sample log.
 
-| Step | Exact command | Output or error | Interpretation |
-| --- | --- | --- | --- |
-| Reproduce the report | | | |
-| Inspect permissions | | | |
-| Apply the change | | | |
-| Verify as the original user | | | |
+```bash
+mkdir -p ~/systems-support-labs/labs/002-linux-script-permissions/{samples,scripts,evidence}
+cd ~/systems-support-labs/labs/002-linux-script-permissions
+pwd
+```
 
-Use fenced code blocks below for longer terminal excerpts. Preserve the original error wording.
+```text
+/home/hamdi/systems-support-labs/labs/002-linux-script-permissions
+```
+
+I created a five-line sample log with three informational entries and two errors.
+
+```bash
+cat > samples/support.log <<'EOF'
+INFO Support portal started
+ERROR Ticket export failed
+INFO User signed in
+ERROR Report file missing
+INFO Support portal stopped
+EOF
+```
+
+## Expected report output
+
+I ran the following check as `hamdi`. The pattern matches lines starting with `ERROR`, and `-n` prints their original line numbers.
+
+```bash
+grep -n '^ERROR' samples/support.log
+```
+
+```text
+2:ERROR Ticket export failed
+4:ERROR Report file missing
+```
+
+This confirms my account could read the sample log and establishes the two entries I expect the reporting script to return.
+
+## Next check
+
+Run the reporting script directly from the lab directory as `hamdi` and record the exact command and output before changing permissions.
