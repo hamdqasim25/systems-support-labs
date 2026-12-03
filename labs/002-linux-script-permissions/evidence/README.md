@@ -1,11 +1,9 @@
 # Lab 002 screenshots
 
-Capture the command and its output together. Suggested filenames:
-
-| Filename | What to capture |
+| Screenshot | Finding |
 | --- | --- |
-| `01-permission-denied.png` | The original invocation and shell error. |
-| `02-script-permissions.png` | The test identity, file owner and permission bits before the change. |
-| `03-verified-report.png` | The successful rerun as the original user and the resulting report. |
+| [Failed direct launch](01-permission-denied.png) | Running `./scripts/report-errors.sh` returned `Permission denied`. |
+| [Owner and original permissions](02-script-permissions.png) | `hamdi` owned the script. Mode `644` allowed Bash to read it and report both errors, but the owner lacked execute permission. |
+| [Successful retest](03-verified-report.png) | After `chmod u+x`, mode `744` allowed the same user to launch the script directly. The errors on lines 2 and 4 matched the baseline. |
 
-After uploading, add a link in the [lab write-up](../README.md) using the exact filename, for example `[Original command and error](evidence/01-permission-denied.png)`. Crop personal details before publishing.
+[Read the closed support ticket](../README.md) · [View the terminal transcript](../notes.md)

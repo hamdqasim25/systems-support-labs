@@ -25,11 +25,13 @@ I checked the sample log directly to establish what the report should return.
 
 ## Evidence
 
-[Baseline terminal output](notes.md#expected-report-output) shows the two matching entries and their line numbers.
+| Screenshot | Finding |
+| --- | --- |
+| [Failed direct launch](evidence/01-permission-denied.png) | Running `./scripts/report-errors.sh` returned `Permission denied`. |
+| [Owner and original permissions](evidence/02-script-permissions.png) | `hamdi` owned the script. Mode `644` allowed Bash to read it and report both errors, but the owner lacked execute permission. |
+| [Successful retest](evidence/03-verified-report.png) | After `chmod u+x`, mode `744` allowed the same user to launch the script directly. The errors on lines 2 and 4 matched the baseline. |
 
-[Pre-fix terminal output](notes.md#reproducing-the-fault) records both launch methods and the original permissions.
-
-[Verified direct run](notes.md#verified-direct-run) shows the new mode and the report output.
+The [investigation notes](notes.md) include the sample log, baseline output and complete retest.
 
 ## Ticket closure
 
