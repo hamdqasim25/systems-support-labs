@@ -36,3 +36,7 @@ The [investigation notes](notes.md) include the sample log, baseline output and 
 ## Ticket closure
 
 Closed. You can now run `./scripts/report-errors.sh` from the lab directory using your usual account. The report lists both errors in the sample log.
+
+## Follow-up exercise
+
+[Lab 002B · Restore read-only access to a shared report](shared-directory/README.md) · Planned. Diagnose two permission faults along one path and test the result as both a support user and an unrelated account.
