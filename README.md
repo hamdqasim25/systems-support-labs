@@ -12,7 +12,7 @@ Hamdi’s hands-on portfolio of IT support and systems administration exercises.
 ## Next exercises
 
 - **Windows account access** — use a test account to investigate a failed sign-in and verify restored access.
-- [Lab 002B · Restore read-only access to a shared report](labs/002-linux-script-permissions/shared-directory/README.md) — investigate directory traversal and group permissions, then verify access as two different users.
+- [Lab 002B · Restore read-only access to a shared report](labs/002-linux-script-permissions/002b-shared-directory/README.md) — investigate directory traversal and group permissions, then verify access as two different users.
 - **PowerShell reporting** — build a read-only disk-space report and check its results against a manual query.
 
 ## Add a lab

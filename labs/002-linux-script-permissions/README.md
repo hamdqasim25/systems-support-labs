@@ -39,4 +39,4 @@ Closed. You can now run `./scripts/report-errors.sh` from the lab directory usin
 
 ## Follow-up exercise
 
-[Lab 002B · Restore read-only access to a shared report](shared-directory/README.md) · Planned. Diagnose two permission faults along one path and test the result as both a support user and an unrelated account.
+[Lab 002B · Restore read-only access to a shared report](002b-shared-directory/README.md) · Planned. Diagnose two permission faults along one path and test the result as both a support user and an unrelated account.
